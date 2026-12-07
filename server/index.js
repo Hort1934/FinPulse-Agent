@@ -1,3 +1,4 @@
+import { Sentry, sentryEnabled } from './instrument.js';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -257,6 +258,7 @@ if (fs.existsSync(path.join(DIST, 'index.html'))) {
   app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(DIST, 'index.html')));
 }
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Unknown API route' }));
+if (sentryEnabled) Sentry.setupExpressErrorHandler(app);
 
 app.listen(PORT, () => {
   console.log(`\n🚀 FinPulse API on http://localhost:${PORT}`);
@@ -269,7 +271,10 @@ app.listen(PORT, () => {
 // Record and grade signals every hour even when nobody has the app open, so each
 // horizon is graded within an hour of maturity instead of at the next page view.
 if (apiKey()) {
-  const tick = () => signalsWithLedger(true).catch(err => console.error('Ledger tick failed:', err.message));
+  const tick = () => signalsWithLedger(true).catch(err => {
+    console.error('Ledger tick failed:', err.message);
+    Sentry.captureException(err, { tags: { job: 'ledger-tick' } });
+  });
   setTimeout(tick, 60_000);
   setInterval(tick, 60 * 60_000);
 }
