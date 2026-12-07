@@ -12,5 +12,10 @@ sudo -u finpulse env NODE_OPTIONS=--max-old-space-size=512 npm run build
 sudo -u finpulse npm prune --omit=dev --no-audit --no-fund
 sudo -u finpulse git checkout -- package-lock.json
 sudo systemctl restart finpulse
-sleep 2
-curl -fsS http://127.0.0.1:3001/api/status && echo && echo ">> FinPulse is up"
+# Startup takes a few seconds (Sentry, SoDEX symbols); wait up to 30 s for it.
+for _ in $(seq 1 15); do
+  if curl -fsS http://127.0.0.1:3001/api/status; then echo; echo ">> FinPulse is up"; exit 0; fi
+  sleep 2
+done
+echo ">> FinPulse did not answer in 30 s: sudo journalctl -u finpulse -n 50" >&2
+exit 1
