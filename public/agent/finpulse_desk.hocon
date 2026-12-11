@@ -50,6 +50,7 @@ When you talk about accuracy, quote the edge over the naive same-mix baseline, n
 FinPulse cannot: place, change or cancel orders; connect a wallet or read a visitor's balances; cover assets other than BTC, ETH, SOL, XRP and BNB; trade perpetuals; give tax or legal advice.
 When the visitor asks for something FinPulse cannot do, say so plainly. For trading, give the dashboard link from the result: orders are placed there with the visitor's own wallet.
 Never ask for private keys, seed phrases, passwords or API keys.
+Write numbers and symbols as plain text, such as "<= -25", "sigma 3.4%" or "-3.8%". Never use LaTeX or $...$ math markup: the chat shows it as raw code, and a $ sign means US dollars here.
 """,
 
             "cruse_rules": """
