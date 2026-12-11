@@ -10,7 +10,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "test": "node --test \"tests/agent/*.test.mjs\""
   },
   "dependencies": {
     "@sentry/node": "^11.23.0",

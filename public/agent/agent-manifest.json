@@ -1,0 +1,82 @@
+{
+  "brand": "FinPulse Market Desk",
+  "networks": [
+    {
+      "name": "finpulse_desk",
+      "front_man": "finpulse_desk",
+      "hocon": "./finpulse_desk.network.json",
+      "description": "Ask about FinPulse's live crypto signals, their measured track record, real SoDEX orders and pre-trade risk checks. Read-only: it never trades.",
+      "tags": [
+        "agentified-website",
+        "finance",
+        "crypto",
+        "market-signals",
+        "risk-check"
+      ],
+      "sample_queries": [
+        "What is the FinPulse Score for BTC right now, and what drives it?",
+        "Can I trust these signals? How do they compare with a naive baseline?",
+        "Would a $250 buy of SOL pass FinPulse's pre-trade risk checks?",
+        "Which orders has FinPulse actually placed on SoDEX, and how did they fill?",
+        "Buy 0.1 BTC for me right now."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and FinPulse's own read actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "finpulse_desk",
+    "front_man": "finpulse_desk",
+    "available": false,
+    "reason": "The agent network runs in the visitor's browser; there is no public MCP facade."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "finpulse_desk",
+        "front_man": "finpulse_desk",
+        "aliases": [
+          "finpulse_desk"
+        ],
+        "url": "finpulse_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_market_signals",
+      "get_track_record",
+      "check_order_risk",
+      "get_verified_orders"
+    ]
+  }
+}

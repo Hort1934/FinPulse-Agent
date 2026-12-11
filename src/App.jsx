@@ -83,6 +83,13 @@ function App() {
               ))}
             </div>
           ))}
+          <div>
+            <div className="nav-section-title">Open agentic web</div>
+            <a className="nav-item" href="/agent/" id="nav-agent-network" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <span className="nav-icon">🕸️</span>
+              <span>Agent network</span>
+            </a>
+          </div>
         </nav>
 
         <div className="sidebar-footer">

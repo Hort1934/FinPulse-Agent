@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- FinPulse as an open agentic website: the FinPulse agent network, run in the visitor's
+     browser by the open agentic web runtime, reading FinPulse's own public API. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ask FinPulse's agent network about live crypto signals, their measured track record, real SoDEX orders and pre-trade risk checks.">
+    <title>FinPulse Market Desk: agent network</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="agent.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <a class="brand" href="../">FinPulse</a>
+      <nav aria-label="FinPulse">
+        <a href="../">Dashboard</a>
+        <a href="#for-agents">For agents</a>
+        <a href="https://github.com/Hort1934/FinPulse-Agent">Source</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>FinPulse Market Desk</h1>
+        <p>FinPulse scores BTC, ETH, SOL, XRP and BNB from SoSoValue market, ETF-flow, sector and news data, grades every signal it records, and checks orders against the live SoDEX order book before they are sent. This page lets an agent network answer from that same data.</p>
+        <ul class="facts">
+          <li><strong>Two agents.</strong> A desk agent answers about scores, track record and real orders; a risk agent reviews hypothetical orders on the live order book.</li>
+          <li><strong>Read-only.</strong> The agents read FinPulse's public API. They cannot place orders, connect a wallet or see balances: trading stays on the <a href="../">dashboard</a>, signed with your own wallet.</li>
+          <li><strong>Honest numbers.</strong> Accuracy is reported as edge over a naive baseline with the same long/short mix, with the limits of the sample.</li>
+        </ul>
+        <p class="disclaimer">Educational market analysis, not investment advice. Scores can be wrong, and past results do not predict future ones.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask FinPulse</h2>
+        <p>Ask about a score and what drives it, whether the signals have worked, the orders FinPulse has placed, or whether an order of a given size would pass the risk checks.</p>
+        <p class="assistant-note">The agents run in your browser. Your messages and the FinPulse data they read go to the LLM provider you choose in the settings below, with your own key. The key stays in this browser.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the <a href="../">dashboard</a> directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="for-agents" class="for-agents" aria-labelledby="for-agents-heading">
+        <h2 id="for-agents-heading">For other agent websites</h2>
+        <p>This is an open agentic website. Other agent networks can call FinPulse as a market-signal and pre-trade risk service. The network runs in their visitor's browser on their visitor's key, and gets the four read actions below through this site's action bridge.</p>
+        <dl>
+          <dt>Network URL</dt>
+          <dd><code id="network-url">https://35-192-142-253.sslip.io/agent/finpulse_desk</code></dd>
+          <dt>Manifest</dt>
+          <dd><a href="agent-manifest.json"><code>agent-manifest.json</code></a></dd>
+          <dt>Network definition</dt>
+          <dd><a href="finpulse_desk.network.json"><code>finpulse_desk.network.json</code></a></dd>
+          <dt>Shared reads</dt>
+          <dd><code>get_market_signals</code>, <code>get_track_record</code>, <code>check_order_risk</code>, <code>get_verified_orders</code></dd>
+        </dl>
+      </section>
+    </main>
+    <footer class="page-footer">
+      <p>Data: SoSoValue API. Orders: SoDEX testnet. Agent runtime: the open agentic web runtime (nsdeploy, Apache 2.0).</p>
+    </footer>
+    <script type="module">
+      // Show the network URL for wherever this page is served.
+      document.getElementById("network-url").textContent = new URL("finpulse_desk", location.href).href;
+    </script>
+  </body>
+</html>
