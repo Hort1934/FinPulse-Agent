@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "finpulse_desk",
+  "front_man": "finpulse_desk",
+  "available": false,
+  "reason": "The agent network runs in the visitor's browser; there is no public MCP facade."
+}

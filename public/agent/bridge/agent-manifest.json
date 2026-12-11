@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "finpulse_desk"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

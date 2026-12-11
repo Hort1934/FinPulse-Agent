@@ -254,6 +254,19 @@ app.use('/api/soso', async (req, res) => {
 // API and the app, so a deployment needs a single port and a single service.
 const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 if (fs.existsSync(path.join(DIST, 'index.html'))) {
+  // The open agentic website (public/agent/): its own page, the agent network files
+  // other sites read (CORS comes from cors() above), and the runtime. The sandbox worker
+  // runs model-written code, so it gets a policy that allows nothing else.
+  app.use('/agent', express.static(path.join(DIST, 'agent'), {
+    index: 'index.html',
+    dotfiles: 'allow', // .well-known discovery files
+    maxAge: 0, // revalidate by ETag, so network and action updates reach visitors at once
+    setHeaders(res, file) {
+      if (path.basename(file) === 'sandbox-worker.js') {
+        res.setHeader('Content-Security-Policy', "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'");
+      }
+    },
+  }));
   app.use(express.static(DIST, { index: false, maxAge: '1h' }));
   app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(DIST, 'index.html')));
 }

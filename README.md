@@ -161,6 +161,58 @@ Signal Desk ──▶ Trade ticket ──▶ Risk checks ──▶ Wallet signs 
 | **Macro Radar** | Economic calendar with impact rules shared with the score engine |
 | **News Intel** | Deduplicated SoSoValue feed with tone and trending tags |
 | **Telegram bot** *(optional)* | `/signals`, `/score BTC`, `/track`, or a free-form question |
+| **Agent network** | `/agent/`: FinPulse as an [open agentic website](#open-agentic-web-finpulse-as-an-agent-network) |
+
+---
+
+## Open agentic web: FinPulse as an agent network
+
+`/agent/` makes FinPulse an open agentic website, following the [Worldwide Agentic Web MVP spec](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md). A two-agent network runs in the visitor's browser on the visitor's own LLM key, and answers from FinPulse's own API:
+
+| Agent | Job |
+|---|---|
+| `finpulse_desk` (front) | Scores and what drives them, track record (edge over a naive baseline, forward ledger), real SoDEX orders |
+| `pre_trade_risk_check` | Reviews a hypothetical order on the live SoDEX order book: blocking checks, warnings, expected fill, slippage and fee |
+
+The agents have four actions, all **read-only**. They call the same endpoints the dashboard uses:
+
+| Action | Wraps |
+|---|---|
+| `get_market_signals` | `GET /api/signals` |
+| `get_track_record` | `GET /api/signals` (backtest) + `GET /api/ledger` |
+| `check_order_risk` | `GET /api/sodex/preview` (preview only, nothing is sent) |
+| `get_verified_orders` | `GET /api/sodex/executions`, without wallet addresses |
+
+The agents cannot place orders, connect a wallet or read balances. Trading stays on the dashboard, signed with the visitor's wallet. The instructions forbid personalised investment advice and require accuracy to be stated as edge, with its limits.
+
+**Other agent websites** can call the network at `https://<host>/agent/finpulse_desk`. Their visitor's browser runs it, and the four reads are shared with every origin through the action bridge (`bridge/bridge-actions.js`), because they return only what the public dashboard shows.
+
+The visitor's messages and the FinPulse data the agents read go to the LLM provider the visitor picks in **⚙ AI model settings**. To remove a saved key, use **Delete setup**, then close the tab.
+
+Files in `public/agent/` (Vite copies them to `dist/agent/`, and Express serves them at `/agent/`):
+
+| File | Purpose |
+|---|---|
+| `finpulse_desk.hocon` | Source of the network |
+| `finpulse_desk.network.json` | Built from the HOCON; do not edit |
+| `agent-manifest.json`, `links.json` | Public manifest and peer bindings |
+| `finpulse-reads.js` | The four reads, shared by the page and the bridge |
+| `site-actions.js`, `site.js`, `index.html`, `agent.css` | The assistant page |
+| `bridge/` | Action bridge that other agent sites load in a hidden frame |
+| `agent-mcp.json`, `.well-known/` | Generated discovery files |
+| `runtime/` | Open agentic web browser runtime (nsdeploy, Apache 2.0); copied unchanged |
+
+To rebuild and check the network after editing the HOCON, clone [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) next to this repository and run:
+
+```bash
+node ../agentic-web/skills/agentify-website/scripts/build_network.mjs public/agent/finpulse_desk.hocon --manifest public/agent/agent-manifest.json
+```
+
+Then run the tests, which stub the FinPulse API:
+
+```bash
+npm test
+```
 
 ---
 

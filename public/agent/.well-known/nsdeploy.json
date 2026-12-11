@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "finpulse_desk",
+      "front_man": "finpulse_desk",
+      "aliases": [
+        "finpulse_desk"
+      ],
+      "url": "finpulse_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
