@@ -202,7 +202,7 @@ Files in `public/agent/` (Vite copies them to `dist/agent/`, and Express serves 
 | `agent-mcp.json`, `.well-known/` | Generated discovery files |
 | `runtime/` | Open agentic web browser runtime (nsdeploy, Apache 2.0); copied unchanged |
 
-To rebuild and check the network after editing the HOCON, clone [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) next to this repository and run:
+To rebuild and check the network after editing the HOCON, clone [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) next to this repository at commit `cd12faa`, the version `runtime/` was copied from, and run:
 
 ```bash
 node ../agentic-web/skills/agentify-website/scripts/build_network.mjs public/agent/finpulse_desk.hocon --manifest public/agent/agent-manifest.json
